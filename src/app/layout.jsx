@@ -1,19 +1,21 @@
 import './globals.css';
-import { Epilogue, Literata } from 'next/font/google';
+import localFont from 'next/font/local';
 import { siteConfig } from '@/config/site';
 import { getPersonSchema, getWebSiteSchema } from '@/lib/schema';
 
-const epilogue = Epilogue({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const epilogue = localFont({
+  src: './fonts/epilogue-latin.woff2',
+  weight: '400 700',
+  style: 'normal',
   variable: '--font-epilogue',
   display: 'swap',
 });
 
-const literata = Literata({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  style: ['normal', 'italic'],
+const literata = localFont({
+  src: [
+    { path: './fonts/literata-latin.woff2', weight: '400 700', style: 'normal' },
+    { path: './fonts/literata-latin-italic.woff2', weight: '400 700', style: 'italic' },
+  ],
   variable: '--font-literata',
   display: 'swap',
 });
