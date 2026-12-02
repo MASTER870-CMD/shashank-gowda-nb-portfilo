@@ -1,34 +1,37 @@
 import React from 'react';
+import { siteConfig } from '@/config/site';
+import { getContactPageSchema, getFAQSchema, getBreadcrumbSchema } from '@/lib/schema';
 
 export const metadata = {
-  title: 'Contact Shashank Gowda NB | AI Engineer & Developer',
-  description: 'Get in touch with Shashank Gowda NB, an AI Engineer and Full-Stack Developer based in Bengaluru, India. Available for software engineering projects.',
+  title: siteConfig.routes.contact.title,
+  description: siteConfig.routes.contact.description,
   alternates: {
-    canonical: 'https://shashank-gowda-nb-portfilo.vercel.app/contact',
+    canonical: `${siteConfig.siteUrl}/contact`,
   },
   openGraph: {
-    title: 'Contact Shashank Gowda NB | AI Engineer & Developer',
-    description: 'Get in touch with Shashank Gowda NB, an AI Engineer and Full-Stack Developer based in Bengaluru, India.',
-    url: 'https://shashank-gowda-nb-portfilo.vercel.app/contact',
-    images: ['/images/preview.png'],
+    title: `${siteConfig.routes.contact.title} | ${siteConfig.siteName}`,
+    description: siteConfig.routes.contact.description,
+    url: `${siteConfig.siteUrl}/contact`,
+    images: [siteConfig.ogImage.url],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact Shashank Gowda NB | AI Engineer & Developer',
-    description: 'Get in touch with Shashank Gowda NB, an AI Engineer and Full-Stack Developer based in Bengaluru, India.',
-    images: ['/images/preview.png'],
+    title: `${siteConfig.routes.contact.title} | ${siteConfig.siteName}`,
+    description: siteConfig.routes.contact.description,
+    images: [siteConfig.ogImage.url],
   },
 };
 
 export default function ContactLayout({ children }) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ContactPage',
-    name: 'Contact Shashank Gowda NB',
-    description: 'Get in touch with Shashank Gowda NB, an AI Engineer and Full-Stack Developer based in Bengaluru, India.',
-    url: 'https://shashank-gowda-nb-portfilo.vercel.app/contact',
-  };
+  const jsonLd = [
+    getContactPageSchema(),
+    getFAQSchema(siteConfig.faqs),
+    getBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Contact', path: '/contact' },
+    ]),
+  ];
 
   return (
     <>

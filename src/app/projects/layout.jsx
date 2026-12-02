@@ -1,38 +1,36 @@
 import React from 'react';
+import { siteConfig } from '@/config/site';
+import { getProjectsCollectionSchema, getBreadcrumbSchema } from '@/lib/schema';
 
 export const metadata = {
-  title: 'Projects by Shashank Gowda NB | AI, Full-Stack & Cloud',
-  description: 'Explore AI projects, ERP systems, cloud applications, and software engineering work built by Shashank Gowda NB, AI Engineer based in Bengaluru.',
+  title: siteConfig.routes.projects.title,
+  description: siteConfig.routes.projects.description,
   alternates: {
-    canonical: 'https://shashank-gowda-nb-portfilo.vercel.app/projects',
+    canonical: `${siteConfig.siteUrl}/projects`,
   },
   openGraph: {
-    title: 'Projects by Shashank Gowda NB | AI, Full-Stack & Cloud',
-    description: 'Explore AI projects, ERP systems, cloud applications, and software engineering work built by Shashank Gowda NB, AI Engineer based in Bengaluru.',
-    url: 'https://shashank-gowda-nb-portfilo.vercel.app/projects',
-    images: ['/images/preview.png'],
+    title: `${siteConfig.routes.projects.title} | ${siteConfig.siteName}`,
+    description: siteConfig.routes.projects.description,
+    url: `${siteConfig.siteUrl}/projects`,
+    images: [siteConfig.ogImage.url],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Projects by Shashank Gowda NB | AI, Full-Stack & Cloud',
-    description: 'Explore AI projects, ERP systems, cloud applications, and software engineering work built by Shashank Gowda NB.',
-    images: ['/images/preview.png'],
+    title: `${siteConfig.routes.projects.title} | ${siteConfig.siteName}`,
+    description: siteConfig.routes.projects.description,
+    images: [siteConfig.ogImage.url],
   },
 };
 
 export default function ProjectsLayout({ children }) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Projects by Shashank Gowda NB',
-    description: 'Explore AI projects, ERP systems, cloud applications, and software engineering work built by Shashank Gowda NB.',
-    url: 'https://shashank-gowda-nb-portfilo.vercel.app/projects',
-    author: {
-      '@type': 'Person',
-      name: 'Shashank Gowda NB'
-    }
-  };
+  const jsonLd = [
+    getProjectsCollectionSchema(siteConfig.projects),
+    getBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Projects', path: '/projects' },
+    ]),
+  ];
 
   return (
     <>

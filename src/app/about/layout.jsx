@@ -1,48 +1,37 @@
 import React from 'react';
+import { siteConfig } from '@/config/site';
+import { getProfilePageSchema, getFAQSchema, getBreadcrumbSchema } from '@/lib/schema';
 
 export const metadata = {
-  title: 'About Shashank Gowda NB | AI Engineer & Full-Stack Developer',
-  description: 'Learn about Shashank Gowda NB, an AI Engineer and Full-Stack Developer based in Bengaluru, India. Discover his background in software engineering, cloud, and ERP development.',
+  title: siteConfig.routes.about.title,
+  description: siteConfig.routes.about.description,
   alternates: {
-    canonical: 'https://shashank-gowda-nb-portfilo.vercel.app/about',
+    canonical: `${siteConfig.siteUrl}/about`,
   },
   openGraph: {
-    title: 'About Shashank Gowda NB | AI Engineer & Full-Stack Developer',
-    description: 'Learn about Shashank Gowda NB, an AI Engineer and Full-Stack Developer based in Bengaluru, India. Discover his background in software engineering, cloud, and ERP development.',
-    url: 'https://shashank-gowda-nb-portfilo.vercel.app/about',
-    images: ['/images/preview.png'],
+    title: `${siteConfig.routes.about.title} | ${siteConfig.siteName}`,
+    description: siteConfig.routes.about.description,
+    url: `${siteConfig.siteUrl}/about`,
+    images: [siteConfig.ogImage.url],
     type: 'profile',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Shashank Gowda NB | AI Engineer & Full-Stack Developer',
-    description: 'Learn about Shashank Gowda NB, an AI Engineer and Full-Stack Developer based in Bengaluru, India.',
-    images: ['/images/preview.png'],
+    title: `${siteConfig.routes.about.title} | ${siteConfig.siteName}`,
+    description: siteConfig.routes.about.description,
+    images: [siteConfig.ogImage.url],
   },
 };
 
 export default function AboutLayout({ children }) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    mainEntity: {
-      '@type': 'Person',
-      name: 'Shashank Gowda NB',
-      jobTitle: 'AI Engineer & Full-Stack Developer',
-      url: 'https://shashank-gowda-nb-portfilo.vercel.app',
-      image: 'https://shashank-gowda-nb-portfilo.vercel.app/images/shashank-gowda-nb.jpg',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Bengaluru',
-        addressRegion: 'Karnataka',
-        addressCountry: 'IN'
-      },
-      sameAs: [
-        'https://www.linkedin.com/in/shashank-gowda-nb-b94724375',
-        'https://github.com/MASTER870-CMD'
-      ]
-    }
-  };
+  const jsonLd = [
+    getProfilePageSchema(),
+    getFAQSchema(siteConfig.faqs),
+    getBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'About', path: '/about' },
+    ]),
+  ];
 
   return (
     <>
