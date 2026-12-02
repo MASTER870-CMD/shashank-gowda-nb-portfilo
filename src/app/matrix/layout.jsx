@@ -1,34 +1,36 @@
 import React from 'react';
+import { siteConfig } from '@/config/site';
+import { getMatrixPageSchema, getBreadcrumbSchema } from '@/lib/schema';
 
 export const metadata = {
-  title: 'Skills & Technologies | Shashank Gowda NB',
-  description: 'Technical skills, tools, and technologies used by Shashank Gowda NB, including AI, full-stack development, cloud infrastructure, and systems engineering.',
+  title: siteConfig.routes.matrix.title,
+  description: siteConfig.routes.matrix.description,
   alternates: {
-    canonical: 'https://shashank-gowda-nb-portfilo.vercel.app/matrix',
+    canonical: `${siteConfig.siteUrl}/matrix`,
   },
   openGraph: {
-    title: 'Skills & Technologies | Shashank Gowda NB',
-    description: 'Technical skills, tools, and technologies used by Shashank Gowda NB, including AI, full-stack development, cloud infrastructure, and systems engineering.',
-    url: 'https://shashank-gowda-nb-portfilo.vercel.app/matrix',
-    images: ['/images/preview.png'],
+    title: `${siteConfig.routes.matrix.title} | ${siteConfig.siteName}`,
+    description: siteConfig.routes.matrix.description,
+    url: `${siteConfig.siteUrl}/matrix`,
+    images: [siteConfig.ogImage.url],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Skills & Technologies | Shashank Gowda NB',
-    description: 'Technical skills, tools, and technologies used by Shashank Gowda NB.',
-    images: ['/images/preview.png'],
+    title: `${siteConfig.routes.matrix.title} | ${siteConfig.siteName}`,
+    description: siteConfig.routes.matrix.description,
+    images: [siteConfig.ogImage.url],
   },
 };
 
 export default function MatrixLayout({ children }) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Skills & Technologies | Shashank Gowda NB',
-    description: 'Technical skills, tools, and technologies used by Shashank Gowda NB.',
-    url: 'https://shashank-gowda-nb-portfilo.vercel.app/matrix',
-  };
+  const jsonLd = [
+    getMatrixPageSchema(),
+    getBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Skills & Toolkit', path: '/matrix' },
+    ]),
+  ];
 
   return (
     <>

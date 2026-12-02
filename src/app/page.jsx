@@ -6,17 +6,34 @@ import ProjectGrid from '../components/ProjectGrid';
 import SkillsTeaser from '../components/SkillsTeaser';
 import ContactTeaser from '../components/ContactTeaser';
 import Footer from '../components/Footer';
+import { siteConfig } from '@/config/site';
+
+export const metadata = {
+  title: {
+    absolute: siteConfig.routes.home.title,
+  },
+  description: siteConfig.routes.home.description,
+  alternates: {
+    canonical: siteConfig.siteUrl,
+  },
+  openGraph: {
+    title: siteConfig.routes.home.title,
+    description: siteConfig.routes.home.description,
+    url: siteConfig.siteUrl,
+    type: 'website',
+  },
+};
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#FAF6F0] text-[#24211E] selection:bg-[#C1603A] selection:text-[#FAF6F0]">
+    <div className="min-h-screen bg-[#FAF6F0] text-[#24211E] selection:bg-[#AA4B27] selection:text-[#FAF6F0]">
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <div className="hidden md:block">
           <Vision />
         </div>
-        <ProjectGrid />
+        <ProjectGrid projects={siteConfig.projects} />
         <SkillsTeaser />
         <ContactTeaser />
       </main>

@@ -1,103 +1,67 @@
 import './globals.css';
-import { Outfit, Space_Grotesk, Fraunces, Inter } from 'next/font/google';
+import { Epilogue, Literata } from 'next/font/google';
+import { siteConfig } from '@/config/site';
+import { getPersonSchema, getWebSiteSchema } from '@/lib/schema';
 
-const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-outfit',
-  display: 'swap',
-});
-
-const spaceGrotesk = Space_Grotesk({
+const epilogue = Epilogue({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-space-grotesk',
+  variable: '--font-epilogue',
   display: 'swap',
 });
 
-const fraunces = Fraunces({
+const literata = Literata({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-fraunces',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-inter',
+  weight: ['400', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-literata',
   display: 'swap',
 });
 
 export const viewport = {
-  themeColor: '#050505',
+  themeColor: siteConfig.themeColor,
 };
 
 export const metadata = {
-  metadataBase: new URL('https://shashank-gowda-nb-portfilo.vercel.app'),
-  alternates: {
-    canonical: 'https://shashank-gowda-nb-portfilo.vercel.app/',
+  metadataBase: new URL(siteConfig.siteUrl),
+  title: {
+    default: siteConfig.routes.home.title,
+    template: siteConfig.titleTemplate,
   },
-  title: 'Shashank Gowda NB | AI Engineer & Full Stack Developer Bengaluru',
-  description: 'Shashank Gowda NB – AI Engineer, Full Stack Developer & Systems Architect based in Bengaluru, India. Expert in building AI-powered apps, mobile apps, enterprise ERP systems, and high-performance full-stack web applications.',
-  keywords: [
-    'Shashank Gowda NB',
-    'Shashank Gowda',
-    'Shashank NB',
-    'shashank gowda nb',
-    'shashankgowdanb',
-    'Shashank AI Engineer',
-    'Shashank Developer Bengaluru',
-    'Shashank Full Stack Developer',
-    'AI Engineer Bengaluru',
-    'AI Engineer Bangalore',
-    'Full Stack Developer Bengaluru',
-    'Full Stack Developer Bangalore',
-    'Machine Learning Engineer Bengaluru',
-    'Mobile App Developer Bengaluru',
-    'Android Developer Bengaluru',
-    'iOS Developer Bengaluru',
-    'React Developer Bengaluru',
-    'Next.js Developer India',
-    'Python AI Engineer India',
-    'ERP Developer Bengaluru',
-    'Systems Architect India',
-    'Software Engineer NTTF',
-    'NTTF Student Developer',
-    'Firebase Developer',
-    'TensorFlow Developer',
-    'Enterprise Software Architect',
-    'Distributed Systems',
-    'Machine Learning Infrastructure',
-    'Python',
-    'Node.js',
-    'Next.js',
-    'React Native',
-    'Portfolio Shashank',
-  ],
-  authors: [{ name: 'Shashank Gowda NB', url: 'https://shashank-gowda-nb-portfilo.vercel.app' }],
-  creator: 'Shashank Gowda NB',
+  description: siteConfig.routes.home.description,
+  authors: [{ name: siteConfig.person.name, url: siteConfig.siteUrl }],
+  creator: siteConfig.person.name,
+  manifest: '/site.webmanifest',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: 'https://shashank-gowda-nb-portfilo.vercel.app',
-    title: 'Shashank Gowda NB | AI Engineer & Full Stack Developer Bengaluru',
-    description: 'Architecting Scalable Software & AI Ecosystems. Zero-latency distributed architectures, enterprise APIs, and production deep learning.',
-    siteName: 'Shashank Gowda NB Systems Portfolio',
+    locale: siteConfig.locale,
+    url: siteConfig.siteUrl,
+    title: siteConfig.routes.home.title,
+    description: siteConfig.routes.home.description,
+    siteName: `${siteConfig.siteName} Portfolio`,
     images: [
       {
-        url: '/images/preview.png',
-        width: 1200,
-        height: 630,
-        alt: 'Shashank Gowda NB - Systems Architect',
+        url: siteConfig.ogImage.url,
+        width: siteConfig.ogImage.width,
+        height: siteConfig.ogImage.height,
+        alt: siteConfig.ogImage.alt,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shashank Gowda NB | AI Engineer & Full Stack Developer Bengaluru',
-    description: 'Architecting Scalable Software & AI Ecosystems. High-performance enterprise software and AI infrastructure.',
-    images: ['/images/preview.png'],
+    title: siteConfig.routes.home.title,
+    description: siteConfig.routes.home.description,
+    images: [siteConfig.ogImage.url],
   },
   robots: {
     index: true,
@@ -113,44 +77,23 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const jsonLd = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      name: 'Shashank Gowda NB',
-      url: 'https://shashank-gowda-nb-portfilo.vercel.app',
-      jobTitle: 'AI Engineer & Full-Stack Developer',
-      image: 'https://shashank-gowda-nb-portfilo.vercel.app/images/shashank-gowda-nb.jpg',
-      description: 'AI Engineer and Full-Stack Developer specializing in artificial intelligence, enterprise ERP systems, and cloud architecture.',
-      email: 'shashankgowdanb166@gmail.com',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Bengaluru',
-        addressRegion: 'Karnataka',
-        addressCountry: 'IN'
-      },
-      sameAs: [
-        'https://www.linkedin.com/in/shashank-gowda-nb-b94724375',
-        'https://github.com/MASTER870-CMD'
-      ]
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'Shashank Gowda NB',
-      url: 'https://shashank-gowda-nb-portfilo.vercel.app'
-    }
-  ];
+  const jsonLd = [getPersonSchema(), getWebSiteSchema()];
 
   return (
-    <html lang="en" className={`${outfit.variable} ${spaceGrotesk.variable} ${fraunces.variable} ${inter.variable} dark`}>
+    <html lang={siteConfig.language} className={`${epilogue.variable} ${literata.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-obsidian-950 text-[#f5f5f5] min-h-screen selection:bg-gold selection:text-obsidian-950 font-sans antialiased">
+      <body className="bg-[#FAF6F0] text-[#24211E] min-h-screen selection:bg-[#AA4B27] selection:text-[#FAF6F0] font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#24211E] focus:text-[#FAF6F0] focus:font-bold focus:text-sm"
+        >
+          Skip to main content
+        </a>
         {children}
       </body>
     </html>

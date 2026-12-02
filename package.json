@@ -1,13 +1,16 @@
 {
   "name": "shashank-systems-architect-portfolio",
   "version": "2.0.0",
-  "description": "Production Next.js & Express Portfolio for Shashank Gowda NB - Principal Systems Architect & AI Engineer",
+  "description": "Production Next.js & Express Portfolio for Shashank Gowda NB - AI Engineer & Full-Stack Developer",
   "private": true,
   "scripts": {
     "dev": "concurrently -n \"API,NEXT\" -c \"yellow,cyan\" \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:frontend": "next dev -p 3000",
     "dev:backend": "cd server && npm run dev",
     "build": "next build",
+    "postbuild": "node scripts/seo-guard.mjs",
+    "seo:check": "node scripts/seo-guard.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "start": "next start",
     "lint": "next lint"
   },
@@ -20,9 +23,12 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
     "autoprefixer": "^10.4.20",
     "concurrently": "^9.1.0",
     "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.16"
+    "tailwindcss": "^3.4.16",
+    "typescript": "5.9.3"
   }
 }

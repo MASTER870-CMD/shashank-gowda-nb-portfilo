@@ -1,7 +1,3 @@
-/**
- * Admin Layout — explicitly tells ALL search engines never to index this page.
- * This prevents Google's Safe Browsing from flagging the login form as phishing.
- */
 export const metadata = {
   robots: {
     index: false,
@@ -11,7 +7,7 @@ export const metadata = {
       follow: false,
     },
   },
-  title: 'Admin | Shashank Gowda NB',
+  title: 'Admin',
 };
 
 export default function AdminLayout({ children }) {
