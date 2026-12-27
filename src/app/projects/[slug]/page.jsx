@@ -6,8 +6,11 @@ import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import UniversalRenderer from '@/components/UniversalRenderer';
-import { siteConfig, getProjectBySlug, getRelatedProjects } from '@/config/site';
+import { siteConfig, getRelatedProjects } from '@/config/site';
+import { fetchProjectBySlug } from '@/lib/projects.service';
 import { getProjectDetailSchema, getBreadcrumbSchema } from '@/lib/schema';
+
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return siteConfig.projects.map((project) => ({
@@ -30,12 +33,16 @@ function formatMetaDescription(summary) {
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
-  const project = getProjectBySlug(resolvedParams.slug);
+  const project = await fetchProjectBySlug(resolvedParams.slug);
   if (!project) return { title: 'Project Not Found' };
 
   const url = `${siteConfig.siteUrl}/projects/${project.slug}`;
   const title = formatMetaTitle(project.title);
-  const description = formatMetaDescription(project.summary);
+  const description = formatMetaDescription(project.summary || project.desc || '');
+  const ogImage =
+    project.image && !project.image.startsWith('data:')
+      ? project.image
+      : siteConfig.ogImage.url;
 
   return {
     title,
@@ -50,7 +57,7 @@ export async function generateMetadata({ params }) {
       type: 'article',
       images: [
         {
-          url: project.image || siteConfig.ogImage.url,
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: `${project.title} — ${project.category} project by ${siteConfig.person.name}`,
@@ -61,14 +68,14 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `${title} | ${siteConfig.siteName}`,
       description,
-      images: [project.image || siteConfig.ogImage.url],
+      images: [ogImage],
     },
   };
 }
 
 export default async function ProjectCaseStudyPage({ params }) {
   const resolvedParams = await params;
-  const project = getProjectBySlug(resolvedParams.slug);
+  const project = await fetchProjectBySlug(resolvedParams.slug);
 
   if (!project) {
     notFound();
@@ -184,6 +191,7 @@ export default async function ProjectCaseStudyPage({ params }) {
                 width={1200}
                 height={675}
                 priority
+                unoptimized={Boolean(project.image?.startsWith('data:'))}
                 className="w-full h-full object-contain p-4 md:p-8"
               />
             </div>

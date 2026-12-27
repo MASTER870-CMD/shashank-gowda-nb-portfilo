@@ -1,7 +1,10 @@
 import React from 'react';
-import { siteConfig } from '@/config/site';
+import { fetchProjects } from '@/lib/projects.service';
 import ProjectsArchiveClient from './ProjectsArchiveClient';
 
-export default function ProjectsPage() {
-  return <ProjectsArchiveClient initialProjects={siteConfig.projects} />;
+export const revalidate = 60;
+
+export default async function ProjectsPage() {
+  const projects = await fetchProjects();
+  return <ProjectsArchiveClient initialProjects={projects} />;
 }

@@ -2,6 +2,9 @@ import fs from 'fs';
 import path from 'path';
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/config/site';
+import { fetchProjects } from '@/lib/projects.service';
+
+export const revalidate = 60;
 
 const EXCLUDED_SEGMENTS = new Set(['admin', 'api', 'skills']);
 
@@ -48,9 +51,10 @@ const routeMetaMap: Record<string, { lastmod: string; images?: string[] }> = {
   },
 };
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const appDir = path.join(process.cwd(), 'src', 'app');
   const discoveredRoutes = discoverStaticRoutes(appDir);
+  const allProjects = await fetchProjects();
 
   const staticEntries: MetadataRoute.Sitemap = discoveredRoutes.map((routePath) => {
     const meta = routeMetaMap[routePath];
@@ -61,11 +65,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  const projectEntries: MetadataRoute.Sitemap = siteConfig.projects.map((project) => ({
-    url: `${siteConfig.siteUrl}/projects/${project.slug}`,
-    lastModified: new Date(project.dateModified),
-    images: [`${siteConfig.siteUrl}${project.image}`],
-  }));
+  const projectEntries: MetadataRoute.Sitemap = allProjects.map((project) => {
+    const img = project.image;
+    const hasHttpImage = typeof img === 'string' && img.length > 0 && !img.startsWith('data:');
+    return {
+      url: `${siteConfig.siteUrl}/projects/${project.slug}`,
+      lastModified: new Date(project.dateModified || project.date || siteConfig.lastUpdated),
+      ...(hasHttpImage ? { images: [`${siteConfig.siteUrl}${img}`] } : {}),
+    };
+  });
 
   return [...staticEntries, ...projectEntries];
 }

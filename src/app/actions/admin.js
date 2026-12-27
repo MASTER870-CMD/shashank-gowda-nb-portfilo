@@ -1,7 +1,15 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/firebase';
 import { collection, addDoc, doc, deleteDoc, updateDoc } from 'firebase/firestore';
+
+function revalidatePortfolioPaths() {
+  revalidatePath('/');
+  revalidatePath('/projects');
+  revalidatePath('/projects/[slug]', 'page');
+  revalidatePath('/sitemap.xml');
+}
 
 export async function authenticateAdmin(password) {
   // Simple env-based password check
@@ -52,7 +60,8 @@ export async function uploadProject(formData) {
 
     // Save to Firestore
     const docRef = await addDoc(collection(db, 'projects'), projectData);
-    
+    revalidatePortfolioPaths();
+
     return { success: true, id: docRef.id };
   } catch (error) {
     console.error('Error uploading project:', error);
@@ -96,7 +105,8 @@ export async function updateProject(id, formData) {
 
     const docRef = doc(db, 'projects', id);
     await updateDoc(docRef, projectData);
-    
+    revalidatePortfolioPaths();
+
     return { success: true };
   } catch (error) {
     console.error('Error updating project:', error);
@@ -108,6 +118,7 @@ export async function deleteProject(id) {
   try {
     const docRef = doc(db, 'projects', id);
     await deleteDoc(docRef);
+    revalidatePortfolioPaths();
     return { success: true };
   } catch (error) {
     console.error('Error deleting project:', error);

@@ -124,6 +124,11 @@ export function getProjectsCollectionSchema(projects: ProjectItem[]) {
 export function getProjectDetailSchema(project: ProjectItem) {
   const { siteUrl, person } = siteConfig;
   const url = `${siteUrl}/projects/${project.slug}`;
+  const safeImage =
+    project.image && !project.image.startsWith('data:')
+      ? abs(project.image)
+      : abs(siteConfig.ogImage.url);
+
   const base: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': project.repoUrl ? 'SoftwareSourceCode' : 'CreativeWork',
@@ -132,7 +137,7 @@ export function getProjectDetailSchema(project: ProjectItem) {
     headline: project.title,
     description: project.summary,
     url,
-    image: abs(project.image),
+    image: safeImage,
     author: { '@id': person.id },
     creator: { '@id': person.id },
     datePublished: project.datePublished,

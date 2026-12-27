@@ -243,6 +243,7 @@ export default function ProjectsArchiveClient({ initialProjects = [] }) {
                       width={640}
                       height={360}
                       loading="lazy"
+                      unoptimized={Boolean(project.image?.startsWith('data:'))}
                       className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105 p-4"
                     />
                   </Link>

@@ -7,6 +7,9 @@ import SkillsTeaser from '../components/SkillsTeaser';
 import ContactTeaser from '../components/ContactTeaser';
 import Footer from '../components/Footer';
 import { siteConfig } from '@/config/site';
+import { fetchProjects } from '@/lib/projects.service';
+
+export const revalidate = 60;
 
 export const metadata = {
   title: {
@@ -24,7 +27,9 @@ export const metadata = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const projects = await fetchProjects();
+
   return (
     <div className="min-h-screen bg-[#FAF6F0] text-[#24211E] selection:bg-[#AA4B27] selection:text-[#FAF6F0]">
       <Navbar />
@@ -33,7 +38,7 @@ export default function Home() {
         <div className="hidden md:block">
           <Vision />
         </div>
-        <ProjectGrid projects={siteConfig.projects} />
+        <ProjectGrid projects={projects} />
         <SkillsTeaser />
         <ContactTeaser />
       </main>
