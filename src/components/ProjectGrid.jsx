@@ -12,10 +12,10 @@ export default function ProjectGrid({ projects = [] }) {
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div className="max-w-2xl">
             <h2 className="font-['Epilogue',var(--font-epilogue),sans-serif] text-5xl md:text-7xl font-bold tracking-tight text-[#24211E] mb-6">
-              Selected Work
+              Selected Work &amp; Projects
             </h2>
             <p className="font-['Literata',var(--font-literata),serif] text-xl md:text-2xl text-[#3C4A3E]">
-              Engineered for reliability. Built for real-world use.
+              A collection of projects, technical implementations, experiments, and solutions demonstrating my approach to problem-solving, engineering, and innovation.
             </p>
           </div>
           <Link

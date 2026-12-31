@@ -2,8 +2,10 @@ import React from 'react';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import Vision from '../components/Vision';
+import WhatIDo from '../components/WhatIDo';
 import ProjectGrid from '../components/ProjectGrid';
 import SkillsTeaser from '../components/SkillsTeaser';
+import MyApproach from '../components/MyApproach';
 import ContactTeaser from '../components/ContactTeaser';
 import Footer from '../components/Footer';
 import { siteConfig } from '@/config/site';
@@ -35,11 +37,11 @@ export default async function Home() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <div className="hidden md:block">
-          <Vision />
-        </div>
+        <Vision />
+        <WhatIDo />
         <ProjectGrid projects={projects} />
         <SkillsTeaser />
+        <MyApproach />
         <ContactTeaser />
       </main>
       <Footer />

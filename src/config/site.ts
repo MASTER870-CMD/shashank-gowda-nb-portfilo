@@ -42,7 +42,7 @@ export const siteConfig = {
   language: 'en-IN',
   themeColor: '#24211E',
   indexNowKey: 'a8f4c2e91b7d40358e6f1a2b9c3d4e5f',
-  lastUpdated: '2026-12-02',
+  lastUpdated: '2026-12-31',
   ogImage: {
     url: '/images/og-image.png',
     width: 1200,
@@ -109,10 +109,10 @@ export const siteConfig = {
   routes: {
     home: {
       path: '/',
-      title: 'Shashank Gowda NB — AI Engineer & Full-Stack Developer',
+      title: 'Shashank Gowda NB — Technology, Engineering & Infrastructure',
       description:
-        'Portfolio of Shashank Gowda NB, an AI Engineer and Full-Stack Developer in Bengaluru building AI applications, cloud systems, and web software.',
-      dateModified: '2026-12-02',
+        'Shashank Gowda NB is a multidisciplinary technology professional in Bengaluru with a background in software engineering, cloud, IT infrastructure, and AI.',
+      dateModified: '2026-12-31',
     },
     about: {
       path: '/about',
@@ -207,24 +207,35 @@ export const siteConfig = {
   ] satisfies SkillGroup[],
   homeSkillColumns: [
     {
-      title: 'Programming Languages',
+      title: 'Technology & Development',
       accent: true,
-      items: ['Python', 'Java', 'C / C++', 'SQL', 'JavaScript / TypeScript'],
+      items: ['Python', 'Java', 'C / C++', 'JavaScript · TypeScript', 'React · Next.js', 'Node.js · FastAPI'],
     },
     {
-      title: 'AI & Frameworks',
+      title: 'Cloud & Infrastructure',
       accent: false,
-      items: ['TensorFlow & PyTorch', 'Next.js & React', 'Node.js & Express', 'FastAPI', 'Tailwind CSS'],
+      items: ['AWS', 'Linux · Windows', 'Networking', 'Docker · Kubernetes', 'Terraform · CI/CD'],
     },
     {
-      title: 'Cloud & Databases',
+      title: 'AI & Intelligent Systems',
       accent: false,
-      items: ['AWS', 'Firebase Firestore', 'PostgreSQL & MongoDB', 'Vercel & Render', 'Razorpay & Gemini APIs'],
+      items: ['Machine Learning', 'TensorFlow · PyTorch', 'RAG', 'AI Integration', 'Automation'],
     },
     {
-      title: 'DevOps & Systems',
+      title: 'Databases & Platforms',
       accent: false,
-      items: ['Docker', 'Kubernetes', 'Terraform', 'GitHub Actions CI/CD', 'Linux & Voktra OS'],
+      items: ['PostgreSQL', 'MongoDB', 'Firebase', 'SQL', 'Cloud Platforms'],
+    },
+    {
+      title: 'Professional Capabilities',
+      accent: false,
+      items: [
+        'Analytical Thinking',
+        'Technical Problem-Solving',
+        'System Design',
+        'Research · Project Execution',
+        'Process Improvement',
+      ],
     },
   ],
   faqs: [

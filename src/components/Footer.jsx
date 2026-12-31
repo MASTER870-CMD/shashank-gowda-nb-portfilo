@@ -29,11 +29,14 @@ export default function Footer() {
     <footer className="bg-[#FAF6F0] border-t border-[#E7DFD5] py-12 px-6">
       <div className="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12 pb-12 border-b border-[#E7DFD5]">
         <div className="flex-1 space-y-4">
-          <h2 className="font-['Epilogue',var(--font-epilogue),sans-serif] text-[#24211E] font-bold text-lg">
+          <h2 className="font-['Epilogue',var(--font-epilogue),sans-serif] text-[#24211E] font-bold text-lg uppercase">
             {siteConfig.person.name}
           </h2>
           <p className="font-['Literata',var(--font-literata),serif] text-[#24211E] text-sm max-w-sm">
-            {siteConfig.person.jobTitle} based in {siteConfig.person.location.label}. Building AI applications, cloud automation, and full-stack web systems.
+            Multidisciplinary Technology &amp; Engineering Professional
+          </p>
+          <p className="font-['Literata',var(--font-literata),serif] text-[#3C4A3E] text-sm max-w-sm">
+            {siteConfig.person.location.label}
           </p>
         </div>
 
